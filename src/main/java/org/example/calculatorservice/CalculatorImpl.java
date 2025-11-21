@@ -81,15 +81,9 @@ public class CalculatorImpl implements Calculator {
 
     @Override
     public double mode(double[] numbers) {
-        if (numbers == null || numbers.length == 0) {
-            return Double.NaN; // Standard way to represent "Not a Number" in result
-        }
-
         double mode = numbers[0];
         int maxCount = 0;
 
-        // Nested loop approach (simpler to write, but slower: O(N^2))
-        // Better for very small arrays if you don't want to import HashMap.
         for (double value : numbers) {
             int count = 0;
 
@@ -110,30 +104,17 @@ public class CalculatorImpl implements Calculator {
 
     @Override
     public double standardDeviation(double[] numbers) {
-        if (numbers == null || numbers.length == 0) {
-            return 0.0; // Return 0 or NaN depending on your error handling preference
-        }
-
-        // 1. Get the mean using your existing method
         double meanValue = mean(numbers);
 
         double sumOfSquaredDifferences = 0.0;
 
-        // 2. Calculate sum of squares: (x - mean)^2
         for (double num : numbers) {
             double difference = num - meanValue;
 
-            // We square the difference. You can use your power(diff, 2) method here
-            // or simple multiplication for efficiency.
             sumOfSquaredDifferences += (difference * difference);
         }
 
-        // 3. Calculate Variance
-        // Note: Use data.length for Population Standard Deviation.
-        // Use (data.length - 1) if you specifically need Sample Standard Deviation.
         double variance = sumOfSquaredDifferences / numbers.length;
-
-        // 4. Return the square root of the variance using your existing method
         return squareRoot(variance);
     }
 }
