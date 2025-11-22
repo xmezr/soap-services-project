@@ -6,6 +6,10 @@ import javax.xml.namespace.QName;
 import java.net.URL;
 import java.util.Scanner;
 
+/**
+ * Client application to consume the Calculator Web Service.
+ * Provides an interactive console menu to test all calculator operations.
+ */
 public class CalculatorClient {
     private static Calculator client;
     private static Scanner scanner;
@@ -77,9 +81,6 @@ public class CalculatorClient {
             System.out.println("Error: " + e.getMessage());
         }
     }
-
-    // TODO: Implement these test methods
-    // For now, implement just testSum() to test the connection
 
     private static void testSum() {
         double a = getDoubleInput("Enter first addend: ");
@@ -201,9 +202,9 @@ public class CalculatorClient {
 
         double[] array = new double[length];
 
-        for (int i = 0; i < length; i++) {
+        for (int i = 0; i < length; i++)
             array[i] = getDoubleInput("Enter number " + (i + 1) + ": ");
-        }
+
 
         return array;
     }
